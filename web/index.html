@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL Speed Reader</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Reader Display Area -->
+        <div class="reader-display" id="reader-display">
+            <!-- Focus bars to help eye alignment -->
+            <div class="focus-bar top"></div>
+            <div class="word-container">
+                <span id="word-prefix" class="word-part">Fo</span>
+                <span id="word-center" class="word-part highlight">c</span>
+                <span id="word-suffix" class="word-part">us</span>
+            </div>
+             <div class="focus-bar bottom"></div>
+        </div>
+
+        <!-- Controls Section -->
+        <div class="controls-container">
+            <div class="playback-controls">
+                <button id="btn-restart" class="control-btn secondary" title="Restart">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+                </button>
+                <button id="btn-toggle" class="control-btn primary">Start</button>
+            </div>
+            
+            <div class="speed-controls">
+                <label for="wpm-input">WPM</label>
+                <select id="wpm-input">
+                    <option value="100">100</option>
+                    <option value="200">200</option>
+                    <option value="300" selected>300</option>
+                    <option value="400">400</option>
+                    <option value="500">500</option>
+                    <option value="600">600</option>
+                    <option value="700">700</option>
+                    <option value="800">800</option>
+                    <option value="900">900</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Text Input Section -->
+        <div class="input-section">
+            <textarea id="text-input" placeholder="Paste your text here to read...">Welcome to Speed Reader. This app helps you read faster by showing one word at a time. The highlighted letter in the center is your focus point. Your eyes stay fixed while words flow past. This technique is called RSVP or Rapid Serial Visual Presentation. You can customize the accent color using the color picker in the top right corner. Adjust your reading speed with the WPM control. Paste any text below and click Start to begin. Click anywhere on the screen to replay this tutorial. Happy reading.</textarea>
+             <div class="input-actions">
+                <button id="btn-load-text" class="action-btn">Load Text</button>
+                 <button id="btn-clear-text" class="action-btn secondary">Clear</button>
+            </div>
+        </div>
+        
+        <!-- Top Bar: Time Estimate, Theme Toggle & Accent Color -->
+        <div class="top-bar">
+            <div class="time-estimate" id="time-estimate"></div>
+            <div class="accent-picker" id="accent-picker">
+                <button class="accent-trigger" id="accent-trigger" style="background:#ff3333"></button>
+                <div class="accent-dropdown" id="accent-dropdown">
+                    <button class="color-swatch" data-color="#ff3333" style="background:#ff3333"></button>
+                    <button class="color-swatch" data-color="#3b82f6" style="background:#3b82f6"></button>
+                    <button class="color-swatch" data-color="#22c55e" style="background:#22c55e"></button>
+                    <button class="color-swatch" data-color="#f59e0b" style="background:#f59e0b"></button>
+                    <button class="color-swatch" data-color="#a855f7" style="background:#a855f7"></button>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

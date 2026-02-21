@@ -1,0 +1,398 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #0A0A0A;
+    --text-color: #F5F5F5;
+    --text-muted: #555555;
+    --text-secondary: #888888;
+    --highlight-color: #ff3333;
+    --ui-bg: #0A0A0A;
+    --ui-border: #1A1A1A;
+    --primary-btn: #F5F5F5;
+    --primary-btn-text: #0A0A0A;
+    --font-main: 'JetBrains Mono', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 800px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+}
+
+/* Reader Display */
+.reader-display {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 300px;
+    cursor: pointer;
+}
+
+.focus-bar {
+    width: 20px;
+    height: 1px;
+    background-color: var(--highlight-color);
+    opacity: 0.4;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.focus-bar.top { top: 38%; }
+.focus-bar.bottom { bottom: 38%; }
+
+.word-container {
+    font-family: var(--font-main);
+    font-size: 4rem;
+    font-weight: 700;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    width: 100%;
+    user-select: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.word-container.roll-out {
+    opacity: 0;
+    transform: translateY(-40px);
+}
+
+.word-container.roll-in-prepare {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: none;
+}
+
+.word-container.roll-in {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+#word-prefix {
+    text-align: right;
+    color: var(--text-color);
+}
+
+#word-center {
+    text-align: center;
+}
+
+#word-suffix {
+    text-align: left;
+    color: var(--text-color);
+}
+
+#word-center.highlight {
+    color: var(--highlight-color);
+}
+
+/* Controls */
+.controls-container {
+    background: var(--ui-bg);
+    border-top: 1px solid var(--ui-border);
+    border-bottom: 1px solid var(--ui-border);
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.playback-controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.control-btn {
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 10px 20px;
+    transition: transform 80ms;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+}
+
+.control-btn:active {
+    transform: scale(1.04);
+}
+
+.control-btn.primary {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    min-width: 100px;
+}
+
+.control-btn.primary:hover {
+    background-color: var(--highlight-color);
+    color: #fff;
+}
+
+.control-btn.secondary {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 10px;
+    border: 1px solid var(--ui-border);
+}
+
+.control-btn.secondary:hover {
+    color: var(--text-color);
+    border-color: var(--text-secondary);
+}
+
+.speed-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-transform: lowercase;
+}
+
+.speed-controls label {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+#wpm-input {
+    background: var(--bg-color);
+    border: 1px solid var(--ui-border);
+    color: var(--text-color);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    border-radius: 0;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    padding-right: 28px;
+}
+
+#wpm-input:focus {
+    outline: none;
+    border-color: var(--highlight-color);
+}
+
+#wpm-input option {
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: 8px;
+    font-family: var(--font-mono);
+}
+
+/* Input Section */
+.input-section {
+    background: var(--ui-bg);
+    border-top: 1px solid var(--ui-border);
+    border-bottom: none;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+    padding: 16px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: opacity 0.3s;
+}
+
+.input-section.hidden {
+    display: none;
+}
+
+#text-input {
+    width: 100%;
+    height: 100px;
+    background: var(--bg-color);
+    border: 1px solid var(--ui-border);
+    color: var(--text-secondary);
+    padding: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    border-radius: 0;
+    resize: none;
+}
+
+#text-input:focus {
+    outline: none;
+    border-color: var(--highlight-color);
+    color: var(--text-color);
+}
+
+#text-input::placeholder {
+    color: var(--text-muted);
+}
+
+.input-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.action-btn {
+    background: var(--highlight-color);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+    transition: transform 80ms;
+}
+
+.action-btn:active {
+    transform: scale(1.04);
+}
+
+.action-btn:hover {
+    filter: brightness(1.15);
+}
+
+.action-btn.secondary {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--ui-border);
+}
+
+.action-btn.secondary:hover {
+    color: var(--text-secondary);
+    border-color: var(--text-secondary);
+    filter: none;
+}
+
+/* Top Bar */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+}
+
+.time-estimate {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    text-transform: lowercase;
+    letter-spacing: 0.5px;
+}
+
+.time-estimate.visible {
+    opacity: 1;
+}
+
+/* Accent Picker */
+.accent-picker {
+    position: relative;
+}
+
+.accent-trigger {
+    width: 24px;
+    height: 24px;
+    border-radius: 0;
+    border: 1px solid var(--ui-border);
+    cursor: pointer;
+    transition: transform 80ms;
+}
+
+.accent-trigger:active {
+    transform: scale(1.1);
+}
+
+.accent-dropdown {
+    position: absolute;
+    top: 28px;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 4px;
+}
+
+.color-swatch {
+    width: 24px;
+    height: 24px;
+    border-radius: 0;
+    border: 1px solid var(--ui-border);
+    cursor: pointer;
+    opacity: 0;
+    transform: scale(0) translateY(-10px);
+    transition: all 0.15s ease;
+    pointer-events: none;
+}
+
+.accent-picker:hover .color-swatch:not(.hidden) {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+}
+
+.accent-picker:hover .color-swatch:nth-child(1) { transition-delay: 0ms; }
+.accent-picker:hover .color-swatch:nth-child(2) { transition-delay: 30ms; }
+.accent-picker:hover .color-swatch:nth-child(3) { transition-delay: 60ms; }
+.accent-picker:hover .color-swatch:nth-child(4) { transition-delay: 90ms; }
+.accent-picker:hover .color-swatch:nth-child(5) { transition-delay: 120ms; }
+
+.color-swatch:hover {
+    transform: scale(1.15) translateY(0) !important;
+    border-color: var(--text-secondary);
+}
+
+.color-swatch.hidden {
+    display: none;
+}
+
+
